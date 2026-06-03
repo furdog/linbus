@@ -1,5 +1,7 @@
 # LIN Bus protocol
 
+## ⚠️WIP (NOT YET IMPLEMENTED)
+
 This project is intended to implement hardware agnostic, P2P variation of LIN 2.1 protocol.
 
 > [!CAUTION]
@@ -129,17 +131,22 @@ My steps are:
 
 I have discontinued attempts in refactoring, aiming for completely new ideas.
 
-After some time i have realized that the whole implementation is too redundant.
+~~After some time i have realized that the whole implementation is too redundant.
 So my next idea was to make low layer api that just reads/writes a single byte at a time,
 sets certain runtime flags and does not have any buffering at all. Such API will guide
 higher level API. My first implementation (of legacy api) was tested on STM32 and it was
 not really useful for such level of complexity. I could've manually send/receive messages
-without any higher layer of abstraction. Thus i decided to make API as primitive as possible.
+without any higher layer of abstraction. Thus i decided to make API as primitive as possible.~~
 
-The main benefits of such implementation are:
-- Hardware Independence. Some operations should not be bound to hardware (pid calculation/checksum, etc)
-- Input/Output control. We do not write when we're reading and vice-verse.
-- Managing of edge cases and interrupts. User does not need to implement certain checks.
+~~The main benefits of such implementation are:~~
+- ~~Hardware Independence. Some operations should not be bound to hardware (pid calculation/checksum, etc)~~
+- ~~Input/Output control. We do not write when we're reading and vice-verse.~~
+- ~~Managing of edge cases and interrupts. User does not need to implement certain checks.~~
 
-I will tag legacy API as `v0.0.0` at this point. Since next changes will shift the paradigm completely.
-Some base and naming may remain intact, but FSM will be gone, as well as anything related.
+I will tag legacy API as `v0.0.0` at this point. ~~Since next changes will shift the paradigm completely.
+Some base and naming may remain intact, but FSM will be gone, as well as anything related.~~
+
+> 03.06.2026
+
+Attempting to make API **subatomic** did not work out at the very beginning of refactoring attempt.
+So i'll leaving it for now as it is...
